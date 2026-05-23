@@ -18,6 +18,7 @@ tower_assignments.json
 other/
 backend/.coverage
 backend/htmlcov/
+.venv
 
 # Local-only agent customizations (server credentials, ops, private prompts — never push)
 .github/instructions/
@@ -31,6 +32,7 @@ backend/data/users.db-shm
 backend/data/users.db-wal
 .vscode/*
 .claude/*
+CLAUDE.md
 skills-lock.json
 frontend/test-results/.last-run.json
 .playwright-mcp/*
@@ -45,3 +47,6 @@ frontend/test-results/.last-run.json
 # Auto-generated backend runtime state + python coverage artefacts
 backend/data/runtime/
 .coverage
+
+# Docs / papers
+*.pdf
