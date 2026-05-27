@@ -5,6 +5,7 @@ __pycache__/
 *.pyc
 .env
 .venv/
+.venv
 venv/
 *.egg-info/
 .DS_Store
@@ -45,3 +46,9 @@ frontend/test-results/.last-run.json
 # Auto-generated backend runtime state + python coverage artefacts
 backend/data/runtime/
 .coverage
+
+CLAUDE.md
+AGENTS.md
+fleet_config.json
+ground_truth.json
+*.pdf
