@@ -35,6 +35,7 @@ backend/data/users.db-wal
 skills-lock.json
 frontend/test-results/.last-run.json
 .playwright-mcp/*
+.agents/
 
 # Ad-hoc PNG screenshots captured during dev/QA in the repo root
 /test-radar-*.png

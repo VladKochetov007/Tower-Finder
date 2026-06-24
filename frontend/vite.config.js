@@ -20,6 +20,12 @@ export default defineConfig({
     },
   },
   server: {
+    // Bind IPv4 + IPv6 so testmap.localhost (resolves to 127.0.0.1) reaches the
+    // dev server (default localhost-only binds ::1, refusing the IPv4 lookup).
+    host: true,
+    // Allow the testmap.localhost / staging-testmap.localhost subdomains used to
+    // exercise the hostname-gated map UI locally (vite blocks unlisted Hosts).
+    allowedHosts: ["localhost", ".localhost"],
     proxy: {
       "/api": "http://localhost:8000",
       "/ws": {

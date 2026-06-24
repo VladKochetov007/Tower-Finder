@@ -804,15 +804,18 @@ def build_combined_aircraft_json(default_pipeline: PassiveRadarPipeline) -> dict
         # Record ADS-B-verified positions as calibration points for empirical coverage.
         if has_adsb:
             nid = node_cfg.get("node_id")
-            if nid:
-                state.node_analytics.record_calibration_point(nid, solver_lat, solver_lon)
+            adsb_lat = adsb.get("lat", 0)
+            adsb_lon = adsb.get("lon", 0)
+            if nid and adsb_lat and adsb_lon:
+                # Calibrate with the KNOWN target position (ADS-B truth), not the
+                # single-node arc-midpoint solve: the midpoint is a locus point that
+                # can fall outside the beam and collapse the empirical polygon.
+                state.node_analytics.record_calibration_point(nid, adsb_lat, adsb_lon)
                 # Track furthest verified detections per node (for detection range)
                 area = state.node_analytics.detection_areas.get(nid)
                 if area:
-                    area.record_verified_detection(adsb.get("lat", 0), adsb.get("lon", 0), ac_hex)
+                    area.record_verified_detection(adsb_lat, adsb_lon, ac_hex)
             # Track accuracy: haversine(solver, adsb) per aircraft per update
-            adsb_lat = adsb.get("lat", 0)
-            adsb_lon = adsb.get("lon", 0)
             if adsb_lat and adsb_lon:
                 err_km = position_distance_km(solver_lat, solver_lon, adsb_lat, adsb_lon)
                 _record_accuracy_sample(ac_hex, err_km, position_source, now)

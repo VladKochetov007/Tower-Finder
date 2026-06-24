@@ -2,6 +2,10 @@ export const API_BASE = "/api";
 export const ANIMATION_MS = 700;
 export const STALE_AIRCRAFT_MS = 8000;
 export const MAX_HISTORY = 150;
+// Max seconds a radar track may be dead-reckoned forward between solves. Solve
+// cadence is ~1-3 s; capping coast here bounds overshoot (was 60 s → ~15 km
+// fling → snap-back sawtooth). Ground truth is never coasted (rendered raw).
+export const MAX_COAST_S = 5;
 export const VIEWPORT_PAD_DEG = 1.5;
 export const FOCUS_CLUSTER_LIMIT = 24;
 

@@ -17,6 +17,7 @@ import "./LiveAircraftMap.css";
 
 import {
   STALE_AIRCRAFT_MS,
+  MAX_COAST_S,
   POSITION_SOURCE_ARC_ONLY,
   isPointInViewport,
   isAircraftInViewport,
@@ -974,7 +975,10 @@ export default function LiveAircraftMap() {
         const refLat = sm?.lat ?? prev._fixLat;
         const refLon = sm?.lon ?? prev._fixLon;
         const jumpKm = distKm(refLat, refLon, ac.lat, ac.lon);
-        if (jumpKm > maxPlausibleKm) {
+        // Snap (no glide) + break the trail on an implausible jump OR a gap
+        // longer than the coast horizon — gliding/joining across either draws a
+        // false straight line through the stale interval.
+        if (jumpKm > maxPlausibleKm || dtSec > MAX_COAST_S) {
           if (sm) {
             sm.lat = ac.lat;
             sm.lon = ac.lon;
@@ -1038,7 +1042,9 @@ export default function LiveAircraftMap() {
       const now = Date.now();
       const fixes = fixesRef.current;
       for (const fix of Object.values(fixes)) {
-        const elapsed = Math.min((now - fix._fixTs) / 1000, 60);
+        // Ground truth is known exactly — render it raw (no gs extrapolation),
+        // smoothing only. Radar tracks coast between sparse solves, bounded.
+        const elapsed = fix._isTruth ? 0 : Math.min((now - fix._fixTs) / 1000, MAX_COAST_S);
         const gs = fix.gs || 0;
 
         // 1. Dead-reckon the physics target
